@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the Lovable app on TanStack Start; share StudioWebsite with the isolated static GitHub Pages entry so both hosting targets show the same frontend.
+- Keep owner contacts, replaceable logo, and portfolio data in src/config/site.ts to avoid inconsistent contact links.
+- GitHub Pages uses vite.pages.config.ts and dist-pages; bundle pointer media during that build so the exported site needs no Lovable runtime.

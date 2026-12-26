@@ -1,23 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute } from '@tanstack/react-router';
+import { StudioWebsite } from '@/components/studio-website';
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'XORQON MEDIA — Turning Clips Into Stories.' },
+    { name: 'description', content: 'Creative video editing for Reels, Shorts, product videos and growing brands. Discover XORQON MEDIA and collaborate on a free sample Reel.' },
+    { property: 'og:title', content: 'XORQON MEDIA — Turning Clips Into Stories.' },
+    { property: 'og:description', content: 'Your vision. Our editing. One story. A growing creative video-editing studio.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: StudioWebsite,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
